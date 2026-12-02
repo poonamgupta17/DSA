@@ -44,3 +44,54 @@ public:
         return {};
     }
 };
+
+//using dfs
+class Solution {
+public:
+    bool flag=false;
+    void dfs(vector<vector<int>>&adj,int u,vector<bool>&visited,vector<bool>&inrvisited,stack<int>&s){
+        visited[u]=true;
+        inrvisited[u]=true;
+        for(auto v: adj[u]){
+            if(inrvisited[v]==true){
+                flag=true;
+                return ;
+            }
+            if(!visited[v]){
+                dfs(adj,v,visited,inrvisited,s);
+                if(flag==true)return;
+            }
+        }
+        s.push(u);
+        inrvisited[u]=false;
+    }
+    vector<int> findOrder(int numCourses, vector<vector<int>>& prerequisites) {
+        int n=prerequisites.size();
+
+        vector<vector<int>>adj(numCourses);
+        vector<bool>visited(numCourses,false);
+        vector<bool>inrvisited(numCourses,false);
+        stack<int>s;
+
+        for(int i=0;i<n;i++){
+            int u=prerequisites[i][0];
+            int v=prerequisites[i][1];
+            adj[v].push_back(u);
+        }
+        for(int i=0;i<numCourses;i++){
+            if(!visited[i]){
+                dfs(adj,i,visited,inrvisited,s);
+                if(flag==true)break;
+            }
+        }
+        if(flag==true)return {};
+        vector<int>result;
+        
+        while(!s.empty()){
+            result.push_back(s.top());
+            s.pop();
+        }
+        
+        return result;
+    }
+};
