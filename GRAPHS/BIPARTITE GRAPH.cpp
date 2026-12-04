@@ -29,3 +29,40 @@ public:
         return true;
     }
 };
+
+//bfs approach
+class Solution {
+public:
+    bool bfs(vector<vector<int>>& graph,int curr,vector<int>&color,int currcolor){
+        queue<int>q;
+        q.push(curr);
+        color[curr]=currcolor;
+        
+        while(!q.empty()){
+            int p=q.front();
+            q.pop();
+            for(auto v:graph[p]){
+                if(color[v]==color[p]){
+                    return false;
+                }
+                else if(color[v]==-1){
+                    color[v]=1-color[p];
+                    q.push(v);
+                }
+            }
+        }
+        return true;
+    }
+    bool isBipartite(vector<vector<int>>& graph) {
+        int n=graph.size();
+        vector<int>color(n,-1);
+        for(int i=0;i<n;i++){
+            if(color[i]==-1){
+                if(bfs(graph,i,color,1)==false){
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+};
