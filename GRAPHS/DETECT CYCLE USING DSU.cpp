@@ -35,9 +35,7 @@ class Solution {
         }
         for(int u=0;u<n;u++){
             for(auto v:adj[u]){
-                if(u<=
-                
-                v){
+                if(u<=v){
                   if(unionn(u,v,parent,rank)==true)
                     return true;  
                 }
