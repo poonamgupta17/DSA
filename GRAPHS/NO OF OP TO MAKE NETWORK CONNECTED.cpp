@@ -44,17 +44,7 @@ public:
                 joinn(x,y,parent,rank);
                 components--;
             }
-                
-            
         }
-        return components-1;
-        // for(int i=0;i<n;i++){
-        //     for(auto v:connections[i]){
-        //         int x=v[0];
-        //         int y=v[1];
-                
-        //     }
-        // }
-        
+        return components-1; 
     }
 };
